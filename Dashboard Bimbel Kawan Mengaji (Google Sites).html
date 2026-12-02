@@ -1,0 +1,2805 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Bimbel Kawan Mengaji</title>
+    <style>
+        /* =====================================================================
+           DESIGN TOKENS — HIJAU ZAMRUD, PUTIH BERSIH & AKSEN EMAS LEMBUT
+           Dirancang ringkas dan responsif untuk iframe Google Sites
+           ===================================================================== */
+        :root {
+            --bg-page: #f4f8f6;
+            --bg-card: #ffffff;
+            --bg-subtle: #f8fafc;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --border-light: #e2e8f0;
+            --border-emerald: #a7f3d0;
+            --emerald-950: #022c22;
+            --emerald-900: #064e3b;
+            --emerald-800: #065f46;
+            --emerald-700: #047857;
+            --emerald-600: #059669;
+            --emerald-500: #10b981;
+            --emerald-100: #d1fae5;
+            --emerald-50: #ecfdf5;
+            --gold-700: #b45309;
+            --gold-600: #d97706;
+            --gold-500: #f59e0b;
+            --gold-300: #fcd34d;
+            --gold-100: #fef3c7;
+            --gold-50: #fffbeb;
+            --rose-700: #be123c;
+            --rose-600: #e11d48;
+            --rose-100: #ffe4e6;
+            --rose-50: #fff1f2;
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-pill: 9999px;
+            --shadow-card: 0 2px 8px rgba(6, 78, 59, 0.05);
+            --shadow-pop: 0 10px 25px rgba(15, 23, 42, 0.14);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            line-height: 1.48;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
+            color: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: transparent;
+        }
+
+        button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+            outline: 2px solid var(--emerald-600);
+            outline-offset: 2px;
+        }
+
+        .arabic-text {
+            font-family: "Traditional Arabic", "Geeza Pro", "Amiri", Georgia, serif;
+            color: var(--gold-300);
+        }
+
+        /* =====================================================================
+           SHELL EMBED GOOGLE SITES (RINGKAS & ANTI-SCROLL SAMPING)
+           ===================================================================== */
+        .embed-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 10px;
+        }
+
+        @media (min-width: 640px) {
+            .embed-container {
+                padding: 14px 18px 24px;
+            }
+        }
+
+        .top-header {
+            background: linear-gradient(125deg, var(--emerald-900) 0%, var(--emerald-800) 60%, var(--emerald-700) 100%);
+            color: #ffffff;
+            border-radius: var(--radius-lg);
+            padding: 14px 16px;
+            box-shadow: var(--shadow-card);
+            border-bottom: 3px solid var(--gold-500);
+            margin-bottom: 12px;
+        }
+
+        @media (min-width: 640px) {
+            .top-header {
+                padding: 16px 20px;
+            }
+        }
+
+        .header-row {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        @media (min-width: 768px) {
+            .header-row {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+        }
+
+        .brand-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .brand-badge {
+            width: 42px;
+            height: 42px;
+            border-radius: var(--radius-md);
+            background: linear-gradient(135deg, var(--gold-300) 0%, var(--gold-600) 100%);
+            color: var(--emerald-950);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+        }
+
+        .brand-name {
+            margin: 0;
+            font-size: 1.05rem;
+            font-weight: 800;
+            letter-spacing: -0.01em;
+            line-height: 1.2;
+        }
+
+        @media (min-width: 640px) {
+            .brand-name {
+                font-size: 1.2rem;
+            }
+        }
+
+        .brand-meta {
+            margin: 2px 0 0;
+            font-size: 0.74rem;
+            color: var(--emerald-100);
+        }
+
+        .header-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        /* =====================================================================
+           NAVIGASI TAB KOMPAK (RAMAH IFRAME)
+           ===================================================================== */
+        .tab-bar {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            margin-bottom: 14px;
+            scrollbar-width: thin;
+        }
+
+        .tab-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 9px 13px;
+            border-radius: var(--radius-md);
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            font-weight: 700;
+            white-space: nowrap;
+            transition: all 0.15s ease;
+        }
+
+        .tab-btn:hover {
+            background: var(--emerald-50);
+            color: var(--emerald-800);
+            border-color: var(--border-emerald);
+        }
+
+        .tab-btn.active {
+            background: var(--emerald-800);
+            color: #ffffff;
+            border-color: var(--emerald-800);
+            box-shadow: 0 2px 6px rgba(6, 95, 70, 0.22);
+        }
+
+        .tab-btn.active svg {
+            color: var(--gold-300);
+        }
+
+        .view-panel {
+            display: none;
+            animation: panelFade 0.18s ease;
+        }
+
+        .view-panel.active {
+            display: block;
+        }
+
+        @keyframes panelFade {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* =====================================================================
+           KARTU, TOMBOL, BADGE & GRID
+           ===================================================================== */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-card);
+        }
+
+        .card-p {
+            padding: 14px;
+        }
+
+        @media (min-width: 640px) {
+            .card-p {
+                padding: 18px;
+            }
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 13px;
+            border-radius: var(--radius-sm);
+            font-size: 0.8rem;
+            font-weight: 700;
+            white-space: nowrap;
+            transition: background-color 0.15s ease, transform 0.1s ease;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-xs {
+            padding: 5px 9px;
+            font-size: 0.72rem;
+            border-radius: 6px;
+        }
+
+        .btn-emerald {
+            background: var(--emerald-700);
+            color: #ffffff;
+        }
+
+        .btn-emerald:hover {
+            background: var(--emerald-800);
+        }
+
+        .btn-gold {
+            background: var(--gold-500);
+            color: var(--emerald-950);
+        }
+
+        .btn-gold:hover {
+            background: var(--gold-600);
+            color: #ffffff;
+        }
+
+        .btn-ghost-light {
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .btn-ghost-light:hover {
+            background: rgba(255, 255, 255, 0.24);
+        }
+
+        .btn-outline {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border-light);
+        }
+
+        .btn-outline:hover {
+            background: var(--bg-subtle);
+        }
+
+        .btn-soft-emerald {
+            background: var(--emerald-50);
+            color: var(--emerald-800);
+            border: 1px solid var(--emerald-100);
+        }
+
+        .btn-soft-emerald:hover {
+            background: var(--emerald-100);
+        }
+
+        .btn-soft-gold {
+            background: var(--gold-50);
+            color: var(--gold-700);
+            border: 1px solid var(--gold-100);
+        }
+
+        .btn-soft-gold:hover {
+            background: var(--gold-100);
+        }
+
+        .btn-soft-rose {
+            background: var(--rose-50);
+            color: var(--rose-700);
+            border: 1px solid var(--rose-100);
+        }
+
+        .btn-soft-rose:hover {
+            background: var(--rose-100);
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        @media (min-width: 900px) {
+            .kpi-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 14px;
+            }
+        }
+
+        .kpi-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .kpi-title {
+            font-size: 0.68rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+        }
+
+        .kpi-ico {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .kpi-ico.em { background: var(--emerald-50); color: var(--emerald-700); }
+        .kpi-ico.gd { background: var(--gold-50); color: var(--gold-600); }
+
+        .kpi-num {
+            margin: 8px 0 2px;
+            font-size: 1.45rem;
+            font-weight: 800;
+            line-height: 1.15;
+            color: var(--text-primary);
+        }
+
+        .kpi-desc {
+            margin: 0;
+            font-size: 0.73rem;
+            color: var(--text-muted);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        @media (min-width: 860px) {
+            .grid-2 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .grid-dash {
+                grid-template-columns: 340px 1fr;
+            }
+        }
+
+        .section-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .sec-heading {
+            margin: 0;
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .sec-caption {
+            margin: 2px 0 0;
+            font-size: 0.76rem;
+            color: var(--text-muted);
+        }
+
+        /* Badge */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 8px;
+            border-radius: var(--radius-pill);
+            font-size: 0.7rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .b-iqra { background: #ccfbf1; color: #0f766e; }
+        .b-quran { background: var(--emerald-100); color: var(--emerald-800); }
+        .b-tahsin { background: var(--gold-100); color: var(--gold-700); }
+        .b-lunas { background: var(--emerald-50); color: var(--emerald-700); border: 1px solid var(--emerald-100); }
+        .b-belum { background: var(--rose-50); color: var(--rose-700); border: 1px solid var(--rose-100); }
+
+        /* Form & Filter */
+        .filter-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+        }
+
+        @media (min-width: 600px) {
+            .filter-row-3 { grid-template-columns: repeat(3, 1fr); }
+            .filter-row-4 { grid-template-columns: 2fr 1fr 1fr 1fr; }
+        }
+
+        .form-2 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        @media (min-width: 560px) {
+            .form-2 { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .form-4 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        @media (min-width: 560px) {
+            .form-4 { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (min-width: 900px) {
+            .form-4 { grid-template-columns: repeat(4, 1fr); }
+        }
+
+        .lbl {
+            display: block;
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+
+        .ctrl {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-sm);
+            background: var(--bg-card);
+            font-size: 0.82rem;
+            color: var(--text-primary);
+        }
+
+        .ctrl:focus {
+            border-color: var(--emerald-600);
+            box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+            outline: none;
+        }
+
+        /* Tabel */
+        .tbl-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table.tbl {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.8rem;
+        }
+
+        table.tbl thead th {
+            background: var(--bg-subtle);
+            color: var(--text-muted);
+            font-size: 0.68rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 9px 12px;
+            border-bottom: 1px solid var(--border-light);
+            white-space: nowrap;
+        }
+
+        table.tbl tbody td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #f1f5f9;
+            vertical-align: middle;
+        }
+
+        table.tbl tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        /* Progres bar */
+        .prog-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        @media (min-width: 560px) {
+            .prog-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .prog-track {
+            width: 100%;
+            height: 7px;
+            border-radius: var(--radius-pill);
+            background: #e2e8f0;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+
+        .prog-fill {
+            height: 100%;
+            border-radius: var(--radius-pill);
+            background: linear-gradient(90deg, var(--emerald-600), var(--gold-500));
+        }
+
+        /* Tab Hari & Sesi Absensi */
+        .day-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .day-tab {
+            padding: 7px 12px;
+            border-radius: var(--radius-pill);
+            font-size: 0.76rem;
+            font-weight: 700;
+            background: var(--bg-subtle);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-light);
+        }
+
+        .day-tab.active {
+            background: var(--emerald-700);
+            color: #ffffff;
+            border-color: var(--emerald-700);
+        }
+
+        .sesi-head {
+            padding: 11px 14px;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+        }
+
+        .sesi-head.sore { background: var(--emerald-800); }
+        .sesi-head.malam { background: var(--emerald-900); }
+
+        .abs-item {
+            padding: 10px 14px;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        @media (min-width: 540px) {
+            .abs-item {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+        }
+
+        .abs-item:last-child { border-bottom: none; }
+
+        .abs-btns {
+            display: flex;
+            gap: 5px;
+            flex-shrink: 0;
+        }
+
+        .abs-btn {
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 0.73rem;
+            font-weight: 700;
+            background: var(--bg-subtle);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-light);
+        }
+
+        .abs-btn.on-hadir { background: var(--emerald-600); color: #ffffff; border-color: var(--emerald-600); }
+        .abs-btn.on-izin { background: var(--gold-500); color: var(--emerald-950); border-color: var(--gold-500); }
+        .abs-btn.on-alpa { background: var(--rose-600); color: #ffffff; border-color: var(--rose-600); }
+
+        /* Raport Bulanan */
+        .raport-card {
+            margin-top: 14px;
+            background: var(--bg-card);
+            border: 2px solid rgba(6, 95, 70, 0.25);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+        }
+
+        .raport-banner {
+            background: linear-gradient(125deg, var(--emerald-900), var(--emerald-700));
+            color: #ffffff;
+            padding: 16px 18px;
+            border-bottom: 3px solid var(--gold-500);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        @media (min-width: 600px) {
+            .raport-banner {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+        }
+
+        .raport-content {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        @media (min-width: 640px) {
+            .raport-content { padding: 20px; }
+        }
+
+        .att-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            text-align: center;
+        }
+
+        .att-box {
+            padding: 8px 6px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-light);
+        }
+
+        .att-box.h { background: var(--emerald-50); border-color: var(--emerald-100); color: var(--emerald-800); }
+        .att-box.i { background: var(--gold-50); border-color: var(--gold-100); color: var(--gold-700); }
+        .att-box.a { background: var(--rose-50); border-color: var(--rose-100); color: var(--rose-700); }
+
+        .ttd-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+            text-align: center;
+        }
+
+        @media (min-width: 560px) {
+            .ttd-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .ttd-line {
+            margin: 42px auto 0;
+            padding-top: 5px;
+            border-top: 1px solid #94a3b8;
+            max-width: 200px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        /* Modal & Toast */
+        .modal-bg {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            background: rgba(15, 23, 42, 0.55);
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+        }
+
+        .modal-bg.open { display: flex; }
+
+        .modal-panel {
+            width: 100%;
+            max-width: 480px;
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-pop);
+            max-height: 92vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-top {
+            background: var(--emerald-800);
+            color: #ffffff;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-body {
+            padding: 16px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .modal-foot {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        .toast-stack {
+            position: fixed;
+            bottom: 14px;
+            right: 14px;
+            z-index: 80;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            max-width: 340px;
+            width: calc(100% - 28px);
+            pointer-events: none;
+        }
+
+        .toast-msg {
+            background: var(--emerald-950);
+            color: #ffffff;
+            border: 1px solid var(--emerald-700);
+            border-left: 4px solid var(--gold-500);
+            padding: 10px 12px;
+            border-radius: var(--radius-sm);
+            font-size: 0.78rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-pop);
+            pointer-events: auto;
+        }
+
+        .toast-msg.warn {
+            background: #451a03;
+            border-color: var(--gold-600);
+            border-left-color: var(--gold-300);
+        }
+
+        .empty-box {
+            padding: 24px 14px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        .storage-note {
+            margin-top: 14px;
+            text-align: center;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+
+        /* Cetak Raport / PDF */
+        @media print {
+            body { background: #ffffff !important; }
+            .top-header, .tab-bar, .no-print, .toast-stack, .storage-note {
+                display: none !important;
+            }
+            .embed-container {
+                padding: 0 !important;
+                max-width: 100% !important;
+            }
+            .view-panel { display: none !important; }
+            #panel-raport { display: block !important; }
+            .raport-card {
+                margin: 0 !important;
+                box-shadow: none !important;
+                border: 2px solid var(--emerald-800) !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Ikon SVG Inline Mandiri -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display:none;" aria-hidden="true">
+        <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 6s1.5-2 5-2 5 2 5 2v14s-1.5-1-5-1-5 1-5 1V6z"></path>
+            <path d="M12 6s1.5-2 5-2 5 2 5 2v14s-1.5-1-5-1-5 1-5 1V6z"></path>
+        </symbol>
+        <symbol id="i-dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="9" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="5" rx="1"></rect>
+            <rect x="14" y="12" width="7" height="9" rx="1"></rect>
+            <rect x="3" y="16" width="7" height="5" rx="1"></rect>
+        </symbol>
+        <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+        </symbol>
+        <symbol id="i-prog" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+            <polyline points="16 7 22 7 22 13"></polyline>
+        </symbol>
+        <symbol id="i-abs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+            <path d="m9 16 2 2 4-4"></path>
+        </symbol>
+        <symbol id="i-spp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+            <line x1="2" y1="10" x2="22" y2="10"></line>
+        </symbol>
+        <symbol id="i-raport" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="8" y1="13" x2="16" y2="13"></line>
+            <line x1="8" y1="17" x2="13" y2="17"></line>
+        </symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+        </symbol>
+        <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+        </symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </symbol>
+        <symbol id="i-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+        </symbol>
+        <symbol id="i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+            <path d="M3 3v5h5"></path>
+        </symbol>
+    </svg>
+
+    <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+    <div class="embed-container">
+        <!-- HEADER KOMPAK UNTUK GOOGLE SITES -->
+        <header class="top-header">
+            <div class="header-row">
+                <div class="brand-group">
+                    <div class="brand-badge">
+                        <svg width="22" height="22"><use href="#i-book"></use></svg>
+                    </div>
+                    <div style="min-width:0;">
+                        <h1 class="brand-name">Dashboard Bimbel Kawan Mengaji</h1>
+                        <p class="brand-meta">
+                            <span id="hdr-date">Memuat tanggal...</span> •
+                            <span class="arabic-text" style="font-size:0.95rem;">خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="header-actions">
+                    <button type="button" id="btn-hdr-setoran" class="btn btn-ghost-light">
+                        <svg width="14" height="14"><use href="#i-plus"></use></svg>
+                        <span>Catat Setoran</span>
+                    </button>
+                    <button type="button" id="btn-hdr-santri" class="btn btn-gold">
+                        <svg width="14" height="14"><use href="#i-plus"></use></svg>
+                        <span>Tambah Santri</span>
+                    </button>
+                    <button type="button" id="btn-hdr-reset" class="btn btn-ghost-light" title="Pulihkan data contoh">
+                        <svg width="14" height="14"><use href="#i-reset"></use></svg>
+                        <span>Data Contoh</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- NAVIGASI TAB UTAMA -->
+        <nav id="main-tabs" class="tab-bar" aria-label="Menu Dashboard">
+            <button type="button" data-tab="dashboard" class="tab-btn active">
+                <svg width="15" height="15"><use href="#i-dash"></use></svg>
+                <span>Ringkasan</span>
+            </button>
+            <button type="button" data-tab="santri" class="tab-btn">
+                <svg width="15" height="15"><use href="#i-users"></use></svg>
+                <span>Data Santri</span>
+            </button>
+            <button type="button" data-tab="progres" class="tab-btn">
+                <svg width="15" height="15"><use href="#i-prog"></use></svg>
+                <span>Progres &amp; Setoran</span>
+            </button>
+            <button type="button" data-tab="absensi" class="tab-btn">
+                <svg width="15" height="15"><use href="#i-abs"></use></svg>
+                <span>Jadwal &amp; Absensi</span>
+            </button>
+            <button type="button" data-tab="spp" class="tab-btn">
+                <svg width="15" height="15"><use href="#i-spp"></use></svg>
+                <span>SPP / Infaq</span>
+            </button>
+            <button type="button" data-tab="raport" class="tab-btn">
+                <svg width="15" height="15"><use href="#i-raport"></use></svg>
+                <span>Raport Bulanan</span>
+            </button>
+        </nav>
+
+        <!-- =================================================================
+             1. RINGKASAN DASHBOARD
+             ================================================================= -->
+        <section id="panel-dashboard" class="view-panel active">
+            <div class="kpi-grid">
+                <div class="card card-p">
+                    <div class="kpi-top">
+                        <span class="kpi-title">Santri Aktif</span>
+                        <div class="kpi-ico em"><svg width="16" height="16"><use href="#i-users"></use></svg></div>
+                    </div>
+                    <div id="kpi-santri" class="kpi-num">0</div>
+                    <p id="kpi-santri-detail" class="kpi-desc">Iqra • Qur'an • Tahsin</p>
+                </div>
+
+                <div class="card card-p">
+                    <div class="kpi-top">
+                        <span class="kpi-title">Sesi Mengaji Hari Ini</span>
+                        <div class="kpi-ico gd"><svg width="16" height="16"><use href="#i-abs"></use></svg></div>
+                    </div>
+                    <div id="kpi-sesi" class="kpi-num" style="font-size:1.05rem;padding-top:4px;">Senin - Rabu</div>
+                    <p id="kpi-sesi-detail" class="kpi-desc">0 hadir hari ini</p>
+                </div>
+
+                <div class="card card-p">
+                    <div class="kpi-top">
+                        <span class="kpi-title">Setoran Tercatat</span>
+                        <div class="kpi-ico em"><svg width="16" height="16"><use href="#i-prog"></use></svg></div>
+                    </div>
+                    <div id="kpi-setoran" class="kpi-num">0</div>
+                    <p id="kpi-setoran-detail" class="kpi-desc">Evaluasi bacaan &amp; tajwid</p>
+                </div>
+
+                <div class="card card-p">
+                    <div class="kpi-top">
+                        <span class="kpi-title">Pelunasan SPP / Infaq</span>
+                        <div class="kpi-ico gd"><svg width="16" height="16"><use href="#i-spp"></use></svg></div>
+                    </div>
+                    <div id="kpi-spp" class="kpi-num">0%</div>
+                    <p id="kpi-spp-detail" class="kpi-desc">0 dari 0 lunas</p>
+                </div>
+            </div>
+
+            <div class="grid-2 grid-dash">
+                <div class="card card-p">
+                    <div class="section-top">
+                        <div>
+                            <h2 class="sec-heading">Jadwal Hari &amp; Sesi</h2>
+                            <p class="sec-caption">Saring santri per kelompok hari &amp; waktu</p>
+                        </div>
+                    </div>
+                    <div class="form-2" style="margin-bottom:10px;">
+                        <div>
+                            <label for="dash-hari" class="lbl">Kelompok Hari</label>
+                            <select id="dash-hari" class="ctrl">
+                                <option value="ALL">Semua Hari</option>
+                                <option value="Senin - Rabu">Senin - Rabu</option>
+                                <option value="Kamis - Sabtu">Kamis - Sabtu</option>
+                                <option value="Senin - Sabtu">Senin - Sabtu</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="dash-sesi" class="lbl">Sesi Waktu</label>
+                            <select id="dash-sesi" class="ctrl">
+                                <option value="ALL">Semua Sesi</option>
+                                <option value="Sore (16:00-17:30)">Sore (16:00-17:30)</option>
+                                <option value="Malam (19:30-21:00)">Malam (19:30-21:00)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="dash-schedule-list" style="display:flex;flex-direction:column;gap:6px;"></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-p" style="border-bottom:1px solid var(--border-light);display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                        <div>
+                            <h2 class="sec-heading">Riwayat Setoran Terbaru</h2>
+                            <p class="sec-caption">Catatan progres Iqra, Al-Qur'an &amp; Tahsin terkini</p>
+                        </div>
+                        <button type="button" id="btn-dash-all-setoran" class="btn btn-xs btn-soft-emerald">Buka Progres</button>
+                    </div>
+                    <div id="dash-recent-setoran"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             2. MANAJEMEN DATA SANTRI
+             ================================================================= -->
+        <section id="panel-santri" class="view-panel">
+            <div class="card card-p" style="margin-bottom:12px;">
+                <div class="section-top">
+                    <div>
+                        <h2 class="sec-heading">Manajemen Data Santri</h2>
+                        <p class="sec-caption">Filter berdasarkan nama, program (Iqra 1-6, Al-Qur'an, Tahsin), dan hari belajar</p>
+                    </div>
+                    <button type="button" id="btn-santri-add-tab" class="btn btn-emerald">
+                        <svg width="14" height="14"><use href="#i-plus"></use></svg>
+                        <span>Tambah Santri</span>
+                    </button>
+                </div>
+
+                <div class="filter-row filter-row-4">
+                    <input type="search" id="f-santri-q" class="ctrl" placeholder="Cari nama santri atau wali...">
+                    <select id="f-santri-prog" class="ctrl" aria-label="Filter Program">
+                        <option value="ALL">Semua Program</option>
+                        <option value="Iqra">Iqra 1–6</option>
+                        <option value="Al-Qur'an">Al-Qur'an</option>
+                        <option value="Tahsin Dasar">Tahsin Dasar</option>
+                        <option value="Tahsin Lanjutan">Tahsin Lanjutan</option>
+                    </select>
+                    <select id="f-santri-hari" class="ctrl" aria-label="Filter Hari">
+                        <option value="ALL">Semua Hari</option>
+                        <option value="Senin - Rabu">Senin - Rabu</option>
+                        <option value="Kamis - Sabtu">Kamis - Sabtu</option>
+                        <option value="Senin - Sabtu">Senin - Sabtu</option>
+                    </select>
+                    <select id="f-santri-sesi" class="ctrl" aria-label="Filter Sesi">
+                        <option value="ALL">Semua Sesi</option>
+                        <option value="Sore (16:00-17:30)">Sore (16:00-17:30)</option>
+                        <option value="Malam (19:30-21:00)">Malam (19:30-21:00)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="tbl-wrap">
+                    <table class="tbl">
+                        <thead>
+                            <tr>
+                                <th>Santri &amp; Wali</th>
+                                <th>Program &amp; Posisi</th>
+                                <th>Hari &amp; Sesi</th>
+                                <th>SPP / Infaq</th>
+                                <th style="text-align:right;">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="santri-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             3. PROGRES HAFALAN, IQRA & TAHSIN
+             ================================================================= -->
+        <section id="panel-progres" class="view-panel">
+            <div class="grid-2 grid-dash" style="margin-bottom:14px;">
+                <div class="card card-p">
+                    <h2 class="sec-heading" style="margin-bottom:2px;">Catat Setoran Cepat</h2>
+                    <p class="sec-caption" style="margin-bottom:10px;">Perbarui posisi terakhir &amp; evaluasi tajwid santri</p>
+
+                    <form id="form-setoran" style="display:flex;flex-direction:column;gap:9px;">
+                        <div>
+                            <label for="st-santri" class="lbl">Pilih Santri *</label>
+                            <select id="st-santri" class="ctrl" required></select>
+                        </div>
+                        <div class="form-2">
+                            <div>
+                                <label for="st-prog" class="lbl">Program / Tingkatan</label>
+                                <select id="st-prog" class="ctrl">
+                                    <optgroup label="Iqra 1 - 6">
+                                        <option value="Iqra 1">Iqra 1</option>
+                                        <option value="Iqra 2">Iqra 2</option>
+                                        <option value="Iqra 3">Iqra 3</option>
+                                        <option value="Iqra 4">Iqra 4</option>
+                                        <option value="Iqra 5">Iqra 5</option>
+                                        <option value="Iqra 6">Iqra 6</option>
+                                    </optgroup>
+                                    <optgroup label="Al-Qur'an">
+                                        <option value="Al-Qur'an">Al-Qur'an</option>
+                                    </optgroup>
+                                    <optgroup label="Tahsin">
+                                        <option value="Tahsin Dasar">Tahsin Dasar</option>
+                                        <option value="Tahsin Lanjutan">Tahsin Lanjutan</option>
+                                    </optgroup>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="st-posisi" class="lbl">Halaman / Surah / Materi *</label>
+                                <input type="text" id="st-posisi" class="ctrl" required placeholder="Cth: Hal. 19 / Juz 3 / Mad">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="st-kualitas" class="lbl">Evaluasi Bacaan &amp; Tajwid</label>
+                            <select id="st-kualitas" class="ctrl">
+                                <option value="Sangat Lancar (Mumtaz)">Sangat Lancar (Mumtaz)</option>
+                                <option value="Lancar (Jayyid)">Lancar (Jayyid)</option>
+                                <option value="Perlu Muraja'ah">Perlu Muraja'ah</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="st-catatan" class="lbl">Catatan Tajwid / Makhraj</label>
+                            <textarea id="st-catatan" rows="2" class="ctrl" placeholder="Catatan singkat evaluasi hari ini..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-emerald" style="width:100%;">
+                            <svg width="14" height="14"><use href="#i-plus"></use></svg>
+                            <span>Simpan Setoran</span>
+                        </button>
+                    </form>
+                </div>
+
+                <div>
+                    <div class="section-top">
+                        <div>
+                            <h2 class="sec-heading">Kartu Progres Visual</h2>
+                            <p class="sec-caption">Klik santri untuk mengisi form setoran cepat</p>
+                        </div>
+                    </div>
+                    <div id="progres-grid" class="prog-grid"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-p" style="border-bottom:1px solid var(--border-light);display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                    <div>
+                        <h2 class="sec-heading">Riwayat Evaluasi &amp; Setoran</h2>
+                        <p class="sec-caption">Catatan lengkap setoran santri</p>
+                    </div>
+                    <span id="st-total-badge" class="badge b-quran">0 Catatan</span>
+                </div>
+                <div id="setoran-history"></div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             4. JADWAL & ABSENSI CEPAT (TAB HARI + SESI SORE / MALAM)
+             ================================================================= -->
+        <section id="panel-absensi" class="view-panel">
+            <div class="card card-p" style="margin-bottom:12px;">
+                <div class="section-top">
+                    <div>
+                        <h2 class="sec-heading">Jadwal &amp; Absensi Cepat</h2>
+                        <p id="abs-date-caption" class="sec-caption">Pilih tab hari, sesi sore/malam, lalu tandai Hadir / Izin / Alpa</p>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:6px;">
+                        <label for="abs-date" class="lbl" style="margin:0;">Tanggal:</label>
+                        <input type="date" id="abs-date" class="ctrl" style="width:auto;">
+                    </div>
+                </div>
+
+                <div id="abs-day-tabs" class="day-tabs" role="tablist" aria-label="Kelompok Hari Belajar">
+                    <button type="button" data-day="ALL" class="day-tab active">Semua Hari</button>
+                    <button type="button" data-day="Senin - Rabu" class="day-tab">Senin - Rabu</button>
+                    <button type="button" data-day="Kamis - Sabtu" class="day-tab">Kamis - Sabtu</button>
+                    <button type="button" data-day="Senin - Sabtu" class="day-tab">Senin - Sabtu</button>
+                </div>
+
+                <div id="abs-rekap-pills" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <div class="sesi-head sore">
+                        <div>
+                            <h3 style="margin:0;font-size:0.9rem;font-weight:800;">Sesi Sore (16:00-17:30)</h3>
+                            <p style="margin:1px 0 0;font-size:0.7rem;color:var(--emerald-100);">Kelompok Sore</p>
+                        </div>
+                        <span id="abs-cnt-sore" class="badge" style="background:rgba(255,255,255,0.18);color:#ffffff;">0</span>
+                    </div>
+                    <div id="abs-list-sore"></div>
+                </div>
+
+                <div class="card">
+                    <div class="sesi-head malam">
+                        <div>
+                            <h3 style="margin:0;font-size:0.9rem;font-weight:800;">Sesi Malam (19:30-21:00)</h3>
+                            <p style="margin:1px 0 0;font-size:0.7rem;color:var(--gold-100);">Kelompok Malam &amp; Tahsin</p>
+                        </div>
+                        <span id="abs-cnt-malam" class="badge" style="background:rgba(252,211,77,0.22);color:var(--gold-100);">0</span>
+                    </div>
+                    <div id="abs-list-malam"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             5. PEMBAYARAN SPP / INFAQ BULANAN
+             ================================================================= -->
+        <section id="panel-spp" class="view-panel">
+            <div class="card card-p" style="margin-bottom:12px;">
+                <div class="section-top">
+                    <div>
+                        <h2 class="sec-heading">Pembayaran SPP / Infaq Bulanan</h2>
+                        <p class="sec-caption">Kelola status pelunasan bulanan santri Bimbel Kawan Mengaji</p>
+                    </div>
+                    <div id="spp-summary-pills" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="tbl-wrap">
+                    <table class="tbl">
+                        <thead>
+                            <tr>
+                                <th>Santri &amp; Wali</th>
+                                <th>Program &amp; Hari</th>
+                                <th>Nominal</th>
+                                <th>Status</th>
+                                <th style="text-align:right;">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="spp-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             6. RAPORT BULANAN (4 ASPEK, REKAP HADIR, WALI, WA & CETAK PDF)
+             ================================================================= -->
+        <section id="panel-raport" class="view-panel">
+            <div class="card card-p no-print">
+                <div class="section-top">
+                    <div>
+                        <h2 class="sec-heading">Raport Bulanan Santri</h2>
+                        <p class="sec-caption">Rekap 1 bulan: 4 aspek penilaian, kehadiran, nama wali, catatan cepat, WA &amp; cetak PDF</p>
+                    </div>
+                    <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                        <button type="button" id="btn-copy-wa" class="btn btn-soft-emerald">
+                            <svg width="14" height="14"><use href="#i-copy"></use></svg>
+                            <span>Salin Ringkasan WA</span>
+                        </button>
+                        <button type="button" id="btn-print-pdf" class="btn btn-emerald">
+                            <svg width="14" height="14"><use href="#i-print"></use></svg>
+                            <span>Cetak / PDF</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-2" style="margin-bottom:10px;">
+                    <div>
+                        <label for="rp-santri" class="lbl">Pilih Santri</label>
+                        <select id="rp-santri" class="ctrl"></select>
+                    </div>
+                    <div>
+                        <label for="rp-bulan" class="lbl">Bulan Raport</label>
+                        <select id="rp-bulan" class="ctrl">
+                            <option value="Desember 2026" selected>Desember 2026</option>
+                            <option value="November 2026">November 2026</option>
+                            <option value="Oktober 2026">Oktober 2026</option>
+                            <option value="Januari 2027">Januari 2027</option>
+                            <option value="Februari 2027">Februari 2027</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-4" style="margin-bottom:10px;">
+                    <div>
+                        <label for="rp-makhraj" class="lbl">Kelancaran &amp; Makhraj</label>
+                        <select id="rp-makhraj" class="ctrl rp-field">
+                            <option value="A (Sangat Baik)">A (Sangat Baik)</option>
+                            <option value="B (Baik)">B (Baik)</option>
+                            <option value="C (Perlu Latihan)">C (Perlu Latihan)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="rp-tajwid" class="lbl">Penerapan Ilmu Tajwid</label>
+                        <select id="rp-tajwid" class="ctrl rp-field">
+                            <option value="A (Sangat Baik)">A (Sangat Baik)</option>
+                            <option value="B (Baik)">B (Baik)</option>
+                            <option value="C (Perlu Latihan)">C (Perlu Latihan)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="rp-adab" class="lbl">Adab &amp; Kedisiplinan</label>
+                        <select id="rp-adab" class="ctrl rp-field">
+                            <option value="A (Sangat Baik)">A (Sangat Baik)</option>
+                            <option value="B (Baik)">B (Baik)</option>
+                            <option value="C (Perlu Bimbingan)">C (Perlu Bimbingan)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="rp-target" class="lbl">Capaian Target Bulanan</label>
+                        <select id="rp-target" class="ctrl rp-field">
+                            <option value="A (Melampaui Target)">A (Melampaui Target)</option>
+                            <option value="B (Sesuai Target)">B (Sesuai Target)</option>
+                            <option value="C (Proses Muraja'ah)">C (Proses Muraja'ah)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-4" style="margin-bottom:10px;">
+                    <div>
+                        <label for="rp-hadir" class="lbl">Hadir (Hari)</label>
+                        <input type="number" id="rp-hadir" min="0" max="31" class="ctrl rp-field">
+                    </div>
+                    <div>
+                        <label for="rp-izin" class="lbl">Izin (Hari)</label>
+                        <input type="number" id="rp-izin" min="0" max="31" class="ctrl rp-field">
+                    </div>
+                    <div>
+                        <label for="rp-alpa" class="lbl">Alpa (Hari)</label>
+                        <input type="number" id="rp-alpa" min="0" max="31" class="ctrl rp-field">
+                    </div>
+                    <div>
+                        <label for="rp-wali-input" class="lbl">Nama Wali Santri</label>
+                        <input type="text" id="rp-wali-input" class="ctrl rp-field" placeholder="Nama orang tua / wali">
+                    </div>
+                </div>
+
+                <div>
+                    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;">
+                        <label for="rp-catatan" class="lbl" style="margin:0;">Catatan &amp; Motivasi Pembimbing</label>
+                        <div style="display:flex;flex-wrap:wrap;gap:5px;">
+                            <button type="button" data-tpl="mumtaz" class="btn btn-xs btn-soft-emerald rp-tpl">+ Motivasi Mumtaz</button>
+                            <button type="button" data-tpl="tahsin" class="btn btn-xs btn-soft-gold rp-tpl">+ Fokus Tahsin</button>
+                            <button type="button" data-tpl="murajaah" class="btn btn-xs btn-outline rp-tpl">+ Muraja'ah Rumah</button>
+                        </div>
+                    </div>
+                    <textarea id="rp-catatan" rows="2" class="ctrl rp-field" placeholder="Tulis catatan perkembangan bulanan santri..."></textarea>
+                </div>
+            </div>
+
+            <!-- Lembar Pratinjau Raport -->
+            <article id="rp-preview" class="raport-card" aria-label="Lembar Raport Bulanan">
+                <div class="raport-banner">
+                    <div style="display:flex;align-items:center;gap:12px;">
+                        <div class="brand-badge" style="width:44px;height:44px;font-weight:800;">KM</div>
+                        <div>
+                            <div class="arabic-text" style="font-size:1rem;">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</div>
+                            <h3 style="margin:0;font-size:1.1rem;font-weight:800;">Bimbel Kawan Mengaji</h3>
+                            <p style="margin:1px 0 0;font-size:0.74rem;color:var(--emerald-100);">Iqra • Al-Qur'an • Tahsin</p>
+                        </div>
+                    </div>
+                    <div style="background:rgba(255,255,255,0.15);padding:8px 14px;border-radius:10px;">
+                        <div style="font-size:0.65rem;text-transform:uppercase;color:var(--gold-300);font-weight:800;">Periode</div>
+                        <div id="out-bulan" style="font-size:0.92rem;font-weight:800;">Desember 2026</div>
+                    </div>
+                </div>
+
+                <div class="raport-content">
+                    <div class="grid-2">
+                        <div class="card card-p" style="box-shadow:none;">
+                            <div style="font-size:0.72rem;font-weight:800;text-transform:uppercase;color:var(--emerald-800);margin-bottom:8px;">Data Santri</div>
+                            <div style="display:flex;flex-direction:column;gap:5px;font-size:0.8rem;">
+                                <div style="display:flex;justify-content:space-between;gap:8px;">
+                                    <span style="color:var(--text-muted);">Nama Santri</span>
+                                    <strong id="out-nama">-</strong>
+                                </div>
+                                <div style="display:flex;justify-content:space-between;gap:8px;">
+                                    <span style="color:var(--text-muted);">Nama Wali</span>
+                                    <strong id="out-wali">-</strong>
+                                </div>
+                                <div style="display:flex;justify-content:space-between;gap:8px;">
+                                    <span style="color:var(--text-muted);">Program</span>
+                                    <strong id="out-prog" style="color:var(--emerald-800);">-</strong>
+                                </div>
+                                <div style="display:flex;justify-content:space-between;gap:8px;">
+                                    <span style="color:var(--text-muted);">Jadwal</span>
+                                    <span id="out-jadwal">-</span>
+                                </div>
+                                <div style="display:flex;justify-content:space-between;gap:8px;">
+                                    <span style="color:var(--text-muted);">Posisi Terakhir</span>
+                                    <strong id="out-posisi">-</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card card-p" style="box-shadow:none;display:flex;flex-direction:column;justify-content:space-between;">
+                            <div>
+                                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                                    <span style="font-size:0.72rem;font-weight:800;text-transform:uppercase;color:var(--gold-700);">Kehadiran 1 Bulan</span>
+                                    <span id="out-att-pct" class="badge b-lunas">100%</span>
+                                </div>
+                                <div class="att-3">
+                                    <div class="att-box h">
+                                        <div id="out-h" style="font-size:1.2rem;font-weight:800;">0</div>
+                                        <div style="font-size:0.7rem;font-weight:700;">Hadir</div>
+                                    </div>
+                                    <div class="att-box i">
+                                        <div id="out-i" style="font-size:1.2rem;font-weight:800;">0</div>
+                                        <div style="font-size:0.7rem;font-weight:700;">Izin</div>
+                                    </div>
+                                    <div class="att-box a">
+                                        <div id="out-a" style="font-size:1.2rem;font-weight:800;">0</div>
+                                        <div style="font-size:0.7rem;font-weight:700;">Alpa</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="margin-top:10px;padding-top:8px;border-top:1px solid #f1f5f9;font-size:0.76rem;color:var(--text-muted);display:flex;justify-content:space-between;">
+                                <span>Total Pertemuan</span>
+                                <strong id="out-tot-pertemuan" style="color:var(--text-primary);">0 Hari</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card" style="box-shadow:none;overflow:hidden;">
+                        <div style="background:var(--emerald-800);color:#ffffff;padding:8px 14px;font-size:0.74rem;font-weight:800;text-transform:uppercase;">
+                            Penilaian 4 Aspek Perkembangan
+                        </div>
+                        <div class="tbl-wrap">
+                            <table class="tbl">
+                                <thead>
+                                    <tr>
+                                        <th style="width:42px;">No</th>
+                                        <th>Aspek Penilaian</th>
+                                        <th>Predikat</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="out-aspek-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div style="background:var(--gold-50);border:1px solid var(--gold-100);border-radius:12px;padding:12px 14px;">
+                        <div style="font-size:0.7rem;font-weight:800;text-transform:uppercase;color:var(--gold-700);margin-bottom:3px;">
+                            Catatan &amp; Motivasi Pembimbing
+                        </div>
+                        <p id="out-catatan" style="margin:0;font-size:0.84rem;font-style:italic;color:var(--text-primary);">-</p>
+                    </div>
+
+                    <div class="ttd-grid">
+                        <div>
+                            <div style="font-size:0.74rem;color:var(--text-muted);">Mengetahui,</div>
+                            <div style="font-size:0.82rem;font-weight:700;">Orang Tua / Wali Santri</div>
+                            <div id="out-ttd-wali" class="ttd-line">( Wali Santri )</div>
+                        </div>
+                        <div>
+                            <div id="out-ttd-bulan" style="font-size:0.74rem;color:var(--text-muted);">Periode Desember 2026</div>
+                            <div style="font-size:0.82rem;font-weight:700;">Pembimbing Kawan Mengaji</div>
+                            <div class="ttd-line" style="color:var(--emerald-900);">Ustadz / Ustadzah</div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <p id="storage-status" class="storage-note">Penyimpanan lokal: kawan_mengaji_gsites_v1</p>
+    </div>
+
+    <!-- MODAL TAMBAH / EDIT SANTRI -->
+    <div id="modal-santri" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="m-santri-title">
+        <div class="modal-panel">
+            <div class="modal-top">
+                <h3 id="m-santri-title" style="margin:0;font-size:0.95rem;font-weight:800;">Tambah Santri</h3>
+                <button type="button" data-close="modal-santri" style="color:#ffffff;padding:4px;" aria-label="Tutup">
+                    <svg width="18" height="18"><use href="#i-close"></use></svg>
+                </button>
+            </div>
+            <form id="form-santri">
+                <div class="modal-body">
+                    <input type="hidden" id="m-id">
+                    <div>
+                        <label for="m-nama" class="lbl">Nama Lengkap Santri *</label>
+                        <input type="text" id="m-nama" class="ctrl" required placeholder="Contoh: Muhammad Rayyan">
+                    </div>
+
+                    <div class="form-2">
+                        <div>
+                            <label for="m-wali" class="lbl">Nama Wali Santri *</label>
+                            <input type="text" id="m-wali" class="ctrl" required placeholder="Contoh: Ibu Lestari">
+                        </div>
+                        <div>
+                            <label for="m-prog" class="lbl">Program / Tingkatan *</label>
+                            <select id="m-prog" class="ctrl">
+                                <optgroup label="Iqra 1 - 6">
+                                    <option value="Iqra 1">Iqra 1</option>
+                                    <option value="Iqra 2">Iqra 2</option>
+                                    <option value="Iqra 3">Iqra 3</option>
+                                    <option value="Iqra 4">Iqra 4</option>
+                                    <option value="Iqra 5">Iqra 5</option>
+                                    <option value="Iqra 6">Iqra 6</option>
+                                </optgroup>
+                                <optgroup label="Al-Qur'an">
+                                    <option value="Al-Qur'an">Al-Qur'an</option>
+                                </optgroup>
+                                <optgroup label="Tahsin">
+                                    <option value="Tahsin Dasar">Tahsin Dasar</option>
+                                    <option value="Tahsin Lanjutan">Tahsin Lanjutan</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-2">
+                        <div>
+                            <label for="m-hari" class="lbl">Hari Belajar *</label>
+                            <select id="m-hari" class="ctrl">
+                                <option value="Senin - Rabu">Senin - Rabu</option>
+                                <option value="Kamis - Sabtu">Kamis - Sabtu</option>
+                                <option value="Senin - Sabtu">Senin - Sabtu</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="m-sesi" class="lbl">Sesi Waktu *</label>
+                            <select id="m-sesi" class="ctrl">
+                                <option value="Sore (16:00-17:30)">Sore (16:00-17:30)</option>
+                                <option value="Malam (19:30-21:00)">Malam (19:30-21:00)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-2">
+                        <div>
+                            <label for="m-posisi" class="lbl">Halaman / Surah / Materi *</label>
+                            <input type="text" id="m-posisi" class="ctrl" required placeholder="Cth: Hal. 15 / Juz 2 / Makhraj">
+                        </div>
+                        <div>
+                            <label for="m-spp" class="lbl">SPP / Infaq Bulanan (Rp) *</label>
+                            <input type="number" id="m-spp" class="ctrl" required min="0" step="5000" value="100000">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="m-status-spp" class="lbl">Status SPP / Infaq</label>
+                        <select id="m-status-spp" class="ctrl">
+                            <option value="Lunas">Lunas</option>
+                            <option value="Belum">Belum</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-foot">
+                    <button type="button" data-close="modal-santri" class="btn btn-outline">Batal</button>
+                    <button type="submit" class="btn btn-emerald">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL KONFIRMASI HAPUS / RESET (NON-BLOCKING) -->
+    <div id="modal-confirm" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="c-title">
+        <div class="modal-panel" style="max-width:380px;">
+            <div class="modal-top" style="background:var(--rose-700);">
+                <h3 id="c-title" style="margin:0;font-size:0.92rem;font-weight:800;">Konfirmasi</h3>
+                <button type="button" data-close="modal-confirm" style="color:#ffffff;padding:4px;" aria-label="Tutup">
+                    <svg width="18" height="18"><use href="#i-close"></use></svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p id="c-msg" style="margin:0;font-size:0.82rem;color:var(--text-secondary);"></p>
+            </div>
+            <div class="modal-foot">
+                <button type="button" data-close="modal-confirm" class="btn btn-outline">Batal</button>
+                <button type="button" id="btn-c-ok" class="btn" style="background:var(--rose-600);color:#ffffff;">Ya, Lanjutkan</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            /* =================================================================
+               PENYIMPANAN AMAN UNTUK GOOGLE SITES IFRAME
+               Key: 'kawan_mengaji_gsites_v1' + fallback memori otomatis
+               ================================================================= */
+            const STORAGE_KEY = 'kawan_mengaji_gsites_v1';
+            let memoryFallbackData = null;
+            let storageAvailable = true;
+
+            function getTodayIso() {
+                const now = new Date();
+                const y = now.getFullYear();
+                const m = String(now.getMonth() + 1).padStart(2, '0');
+                const d = String(now.getDate()).padStart(2, '0');
+                return `${y}-${m}-${d}`;
+            }
+
+            function buildSampleData(todayIso) {
+                return {
+                    santri: [
+                        {
+                            id: 'km-1',
+                            nama: 'Muhammad Rayyan Al-Fatih',
+                            wali: 'Ibu Lestari Wulandari',
+                            program: 'Iqra 4',
+                            hari: 'Senin - Rabu',
+                            sesi: 'Sore (16:00-17:30)',
+                            posisi: 'Halaman 18',
+                            nominalSpp: 100000,
+                            statusSpp: 'Lunas'
+                        },
+                        {
+                            id: 'km-2',
+                            nama: 'Aisyah Humaira Putri',
+                            wali: 'Bapak Hendra Kusuma',
+                            program: "Al-Qur'an",
+                            hari: 'Senin - Rabu',
+                            sesi: 'Sore (16:00-17:30)',
+                            posisi: 'Juz 2 (Al-Baqarah: 185)',
+                            nominalSpp: 120000,
+                            statusSpp: 'Lunas'
+                        },
+                        {
+                            id: 'km-3',
+                            nama: 'Zaidan Arkananta',
+                            wali: 'Ibu Ratna Sari',
+                            program: 'Iqra 2',
+                            hari: 'Kamis - Sabtu',
+                            sesi: 'Sore (16:00-17:30)',
+                            posisi: 'Halaman 11',
+                            nominalSpp: 100000,
+                            statusSpp: 'Belum'
+                        },
+                        {
+                            id: 'km-4',
+                            nama: 'Nadia Khairunnisa',
+                            wali: 'Bapak Bambang Wijaya',
+                            program: "Al-Qur'an",
+                            hari: 'Kamis - Sabtu',
+                            sesi: 'Malam (19:30-21:00)',
+                            posisi: 'Juz 29 (Surah Al-Mulk)',
+                            nominalSpp: 150000,
+                            statusSpp: 'Lunas'
+                        },
+                        {
+                            id: 'km-5',
+                            nama: 'Rahmawati Kusuma',
+                            wali: 'Mandiri',
+                            program: 'Tahsin Dasar',
+                            hari: 'Senin - Rabu',
+                            sesi: 'Malam (19:30-21:00)',
+                            posisi: 'Makhraj Al-Halq & Sifat Hams',
+                            nominalSpp: 150000,
+                            statusSpp: 'Lunas'
+                        },
+                        {
+                            id: 'km-6',
+                            nama: 'Hendra Wijaya Putra',
+                            wali: 'Mandiri',
+                            program: 'Tahsin Lanjutan',
+                            hari: 'Kamis - Sabtu',
+                            sesi: 'Malam (19:30-21:00)',
+                            posisi: "Hukum Mad Far'i & Waqaf",
+                            nominalSpp: 150000,
+                            statusSpp: 'Belum'
+                        },
+                        {
+                            id: 'km-7',
+                            nama: 'Farras Daffa Maulana',
+                            wali: 'Ibu Dian Permata',
+                            program: 'Iqra 6',
+                            hari: 'Senin - Sabtu',
+                            sesi: 'Sore (16:00-17:30)',
+                            posisi: 'Halaman 24 (Waqaf & Washal)',
+                            nominalSpp: 175000,
+                            statusSpp: 'Lunas'
+                        }
+                    ],
+                    setoran: [
+                        {
+                            id: 'st-101',
+                            santriId: 'km-5',
+                            santriNama: 'Rahmawati Kusuma',
+                            program: 'Tahsin Dasar',
+                            posisi: 'Makhraj Al-Halq & Sifat Hams',
+                            kualitas: 'Sangat Lancar (Mumtaz)',
+                            catatan: "Pelafalan huruf Ha ('ح') dan 'Ain ('ع') sudah semakin jelas.",
+                            tanggal: todayIso
+                        },
+                        {
+                            id: 'st-102',
+                            santriId: 'km-2',
+                            santriNama: 'Aisyah Humaira Putri',
+                            program: "Al-Qur'an",
+                            posisi: 'Juz 2 (Al-Baqarah: 185)',
+                            kualitas: 'Sangat Lancar (Mumtaz)',
+                            catatan: 'Hukum ghunnah dan mad terjaga dengan baik.',
+                            tanggal: todayIso
+                        },
+                        {
+                            id: 'st-103',
+                            santriId: 'km-1',
+                            santriNama: 'Muhammad Rayyan Al-Fatih',
+                            program: 'Iqra 4',
+                            posisi: 'Halaman 18',
+                            kualitas: 'Lancar (Jayyid)',
+                            catatan: 'Sambung huruf hijaiyah lancar, lanjut halaman berikutnya.',
+                            tanggal: todayIso
+                        }
+                    ],
+                    absensiByDate: {
+                        [todayIso]: {
+                            'km-1': 'Hadir',
+                            'km-2': 'Hadir',
+                            'km-5': 'Hadir',
+                            'km-7': 'Hadir'
+                        }
+                    },
+                    raportMap: {}
+                };
+            }
+
+            const todayIso = getTodayIso();
+            let appState = {
+                activeTab: 'dashboard',
+                absDay: 'ALL',
+                absDate: todayIso,
+                db: buildSampleData(todayIso)
+            };
+            let onConfirmAction = null;
+
+            function readStorage() {
+                const sample = buildSampleData(todayIso);
+                try {
+                    const raw = window.localStorage.getItem(STORAGE_KEY);
+                    if (!raw) {
+                        memoryFallbackData = sample;
+                        writeStorage();
+                        return sample;
+                    }
+                    const parsed = JSON.parse(raw);
+                    const normalized = {
+                        santri: Array.isArray(parsed.santri) ? parsed.santri : sample.santri,
+                        setoran: Array.isArray(parsed.setoran) ? parsed.setoran : sample.setoran,
+                        absensiByDate: parsed.absensiByDate && typeof parsed.absensiByDate === 'object' ? parsed.absensiByDate : sample.absensiByDate,
+                        raportMap: parsed.raportMap && typeof parsed.raportMap === 'object' ? parsed.raportMap : {}
+                    };
+                    memoryFallbackData = normalized;
+                    return normalized;
+                } catch (err) {
+                    storageAvailable = false;
+                    if (!memoryFallbackData) {
+                        memoryFallbackData = sample;
+                    }
+                    return memoryFallbackData;
+                }
+            }
+
+            function writeStorage() {
+                memoryFallbackData = appState.db;
+                try {
+                    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(appState.db));
+                    storageAvailable = true;
+                } catch (err) {
+                    storageAvailable = false;
+                }
+                const note = document.getElementById('storage-status');
+                if (note) {
+                    note.textContent = storageAvailable
+                        ? 'Penyimpanan aktif: localStorage (kawan_mengaji_gsites_v1)'
+                        : 'Mode iframe terbatas: data tersimpan di memori sesi aktif (kawan_mengaji_gsites_v1)';
+                }
+            }
+
+            /* =================================================================
+               UTILITAS FORMAT & KEAMANAN HTML
+               ================================================================= */
+            function esc(val) {
+                return String(val ?? '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            function rupiah(amount) {
+                return 'Rp ' + (Number(amount) || 0).toLocaleString('id-ID');
+            }
+
+            function formatIndoDate(iso) {
+                try {
+                    const parts = String(iso).split('-');
+                    if (parts.length === 3) {
+                        const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+                        if (!Number.isNaN(d.getTime())) {
+                            return d.toLocaleDateString('id-ID', {
+                                weekday: 'long',
+                                day: 'numeric',
+                                month: 'long',
+                                year: 'numeric'
+                            });
+                        }
+                    }
+                } catch (e) { /* fallback */ }
+                return iso || 'Hari Ini';
+            }
+
+            function guessHariKelompok() {
+                const wd = new Date().getDay();
+                if (wd >= 4 && wd <= 6) return 'Kamis - Sabtu';
+                return 'Senin - Rabu';
+            }
+
+            function progBadgeClass(prog) {
+                const p = String(prog || '');
+                if (p.startsWith('Tahsin')) return 'badge b-tahsin';
+                if (p.startsWith("Al-Qur'an")) return 'badge b-quran';
+                return 'badge b-iqra';
+            }
+
+            function progPercent(prog) {
+                const table = {
+                    'Iqra 1': 16, 'Iqra 2': 32, 'Iqra 3': 48,
+                    'Iqra 4': 65, 'Iqra 5': 82, 'Iqra 6': 96,
+                    "Al-Qur'an": 62,
+                    'Tahsin Dasar': 50,
+                    'Tahsin Lanjutan': 85
+                };
+                return table[prog] || 50;
+            }
+
+            /* =================================================================
+               TOAST NON-BLOCKING & MODAL INLINE
+               ================================================================= */
+            function notify(msg, type = 'ok') {
+                const stack = document.getElementById('toast-stack');
+                if (!stack) return;
+                const item = document.createElement('div');
+                item.className = 'toast-msg' + (type === 'warn' ? ' warn' : '');
+                item.textContent = msg;
+                stack.appendChild(item);
+                window.setTimeout(() => {
+                    item.style.opacity = '0';
+                    item.style.transition = 'opacity 0.22s ease';
+                    window.setTimeout(() => item.remove(), 240);
+                }, 2600);
+            }
+
+            function openDialog(id) {
+                const el = document.getElementById(id);
+                if (el) el.classList.add('open');
+            }
+
+            function closeDialog(id) {
+                const el = document.getElementById(id);
+                if (el) el.classList.remove('open');
+            }
+
+            function confirmAction(title, msg, callback) {
+                document.getElementById('c-title').textContent = title;
+                document.getElementById('c-msg').textContent = msg;
+                onConfirmAction = typeof callback === 'function' ? callback : null;
+                openDialog('modal-confirm');
+            }
+
+            /* =================================================================
+               NAVIGASI TAB
+               ================================================================= */
+            function switchTab(tabName) {
+                const validTabs = ['dashboard', 'santri', 'progres', 'absensi', 'spp', 'raport'];
+                if (!validTabs.includes(tabName)) tabName = 'dashboard';
+                appState.activeTab = tabName;
+
+                document.querySelectorAll('#main-tabs .tab-btn').forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.tab === tabName);
+                });
+
+                document.querySelectorAll('.view-panel').forEach(sec => {
+                    sec.classList.toggle('active', sec.id === `panel-${tabName}`);
+                });
+
+                if (tabName === 'raport') {
+                    syncRaport();
+                }
+            }
+
+            /* =================================================================
+               1. RENDER RINGKASAN DASHBOARD
+               ================================================================= */
+            function renderDashboard() {
+                const santri = appState.db.santri;
+                const setoran = appState.db.setoran;
+                const total = santri.length;
+
+                const iqraN = santri.filter(s => String(s.program).startsWith('Iqra')).length;
+                const quranN = santri.filter(s => s.program === "Al-Qur'an").length;
+                const tahsinN = santri.filter(s => String(s.program).startsWith('Tahsin')).length;
+
+                document.getElementById('kpi-santri').textContent = String(total);
+                document.getElementById('kpi-santri-detail').textContent = `${iqraN} Iqra • ${quranN} Qur'an • ${tahsinN} Tahsin`;
+
+                const groupToday = guessHariKelompok();
+                const hadirToday = Object.values(appState.db.absensiByDate[todayIso] || {}).filter(v => v === 'Hadir').length;
+                document.getElementById('kpi-sesi').textContent = groupToday;
+                document.getElementById('kpi-sesi-detail').textContent = `${hadirToday} hadir tercatat hari ini`;
+
+                document.getElementById('kpi-setoran').textContent = String(setoran.length);
+                const lancarN = setoran.filter(x => String(x.kualitas).includes('Lancar')).length;
+                const lancarPct = setoran.length > 0 ? Math.round((lancarN / setoran.length) * 100) : 100;
+                document.getElementById('kpi-setoran-detail').textContent = `${lancarPct}% bacaan lancar`;
+
+                const lunasN = santri.filter(s => s.statusSpp === 'Lunas').length;
+                const sppPct = total > 0 ? Math.round((lunasN / total) * 100) : 0;
+                document.getElementById('kpi-spp').textContent = `${sppPct}%`;
+                document.getElementById('kpi-spp-detail').textContent = `${lunasN} dari ${total} lunas`;
+
+                // Filter jadwal hari & sesi
+                const fHari = document.getElementById('dash-hari').value;
+                const fSesi = document.getElementById('dash-sesi').value;
+                const matches = santri.filter(s => {
+                    const okH = fHari === 'ALL' || s.hari === fHari;
+                    const okS = fSesi === 'ALL' || s.sesi === fSesi;
+                    return okH && okS;
+                });
+
+                const listEl = document.getElementById('dash-schedule-list');
+                if (matches.length === 0) {
+                    listEl.innerHTML = `<div class="empty-box" style="padding:14px;">Tidak ada santri pada filter ini.</div>`;
+                } else {
+                    listEl.innerHTML = matches.map(s => `
+                        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:8px;background:var(--bg-subtle);border:1px solid var(--border-light);font-size:0.78rem;">
+                            <div style="min-width:0;">
+                                <div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(s.nama)}</div>
+                                <div style="font-size:0.7rem;color:var(--text-muted);">${esc(s.hari)} • ${esc(s.sesi.split(' ')[0])}</div>
+                            </div>
+                            <span class="${progBadgeClass(s.program)}">${esc(s.program)}</span>
+                        </div>
+                    `).join('');
+                }
+
+                // Riwayat setoran terbaru
+                const recEl = document.getElementById('dash-recent-setoran');
+                if (setoran.length === 0) {
+                    recEl.innerHTML = `<div class="empty-box">Belum ada riwayat setoran.</div>`;
+                } else {
+                    recEl.innerHTML = setoran.slice(0, 4).map(st => `
+                        <div style="padding:11px 16px;border-bottom:1px solid #f1f5f9;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+                            <div style="min-width:0;">
+                                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                                    <strong style="font-size:0.84rem;">${esc(st.santriNama)}</strong>
+                                    <span class="${progBadgeClass(st.program)}">${esc(st.program)}</span>
+                                    <span style="font-size:0.76rem;font-weight:700;">${esc(st.posisi)}</span>
+                                </div>
+                                <p style="margin:2px 0 0;font-size:0.75rem;color:var(--text-muted);">${esc(st.catatan || st.kualitas)}</p>
+                            </div>
+                            <div style="text-align:right;font-size:0.72rem;color:var(--text-muted);">
+                                <div style="font-weight:700;color:var(--emerald-700);">${esc(st.kualitas.split(' (')[0])}</div>
+                                <div>${esc(st.tanggal)}</div>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            }
+
+            /* =================================================================
+               2. RENDER DATA SANTRI & FORM MODAL
+               ================================================================= */
+            function renderSantri() {
+                const tbody = document.getElementById('santri-tbody');
+                const q = (document.getElementById('f-santri-q').value || '').trim().toLowerCase();
+                const prog = document.getElementById('f-santri-prog').value;
+                const hari = document.getElementById('f-santri-hari').value;
+                const sesi = document.getElementById('f-santri-sesi').value;
+
+                const filtered = appState.db.santri.filter(s => {
+                    const okQ = !q ||
+                        String(s.nama).toLowerCase().includes(q) ||
+                        String(s.wali).toLowerCase().includes(q) ||
+                        String(s.posisi).toLowerCase().includes(q);
+                    const okP = prog === 'ALL' ||
+                        (prog === 'Iqra' && String(s.program).startsWith('Iqra')) ||
+                        s.program === prog;
+                    const okH = hari === 'ALL' || s.hari === hari;
+                    const okS = sesi === 'ALL' || s.sesi === sesi;
+                    return okQ && okP && okH && okS;
+                });
+
+                if (filtered.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="5" class="empty-box">Tidak ada data santri yang cocok.</td></tr>`;
+                    return;
+                }
+
+                tbody.innerHTML = filtered.map(s => {
+                    const isLunas = s.statusSpp === 'Lunas';
+                    return `
+                        <tr>
+                            <td>
+                                <div style="font-weight:700;">${esc(s.nama)}</div>
+                                <div style="font-size:0.72rem;color:var(--text-muted);">Wali: ${esc(s.wali)}</div>
+                            </td>
+                            <td>
+                                <span class="${progBadgeClass(s.program)}">${esc(s.program)}</span>
+                                <div style="font-size:0.74rem;font-weight:600;margin-top:3px;">${esc(s.posisi)}</div>
+                            </td>
+                            <td>
+                                <span class="badge b-quran">${esc(s.hari)}</span>
+                                <div style="font-size:0.72rem;color:var(--text-muted);margin-top:2px;">${esc(s.sesi)}</div>
+                            </td>
+                            <td>
+                                <span class="${isLunas ? 'badge b-lunas' : 'badge b-belum'}">${esc(s.statusSpp)}</span>
+                                <div style="font-size:0.72rem;color:var(--text-muted);margin-top:2px;">${rupiah(s.nominalSpp)}</div>
+                            </td>
+                            <td style="text-align:right;white-space:nowrap;">
+                                <div style="display:inline-flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;">
+                                    <button type="button" data-s-act="setor" data-id="${esc(s.id)}" class="btn btn-xs btn-soft-emerald">Setor</button>
+                                    <button type="button" data-s-act="raport" data-id="${esc(s.id)}" class="btn btn-xs btn-soft-gold">Raport</button>
+                                    <button type="button" data-s-act="edit" data-id="${esc(s.id)}" class="btn btn-xs btn-outline">Edit</button>
+                                    <button type="button" data-s-act="del" data-id="${esc(s.id)}" class="btn btn-xs btn-soft-rose">Hapus</button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+
+            function openSantriEditor(id) {
+                const form = document.getElementById('form-santri');
+                form.reset();
+                if (id) {
+                    const s = appState.db.santri.find(item => item.id === id);
+                    if (!s) return;
+                    document.getElementById('m-santri-title').textContent = 'Edit Data Santri';
+                    document.getElementById('m-id').value = s.id;
+                    document.getElementById('m-nama').value = s.nama;
+                    document.getElementById('m-wali').value = s.wali;
+                    document.getElementById('m-prog').value = s.program;
+                    document.getElementById('m-hari').value = s.hari;
+                    document.getElementById('m-sesi').value = s.sesi;
+                    document.getElementById('m-posisi').value = s.posisi;
+                    document.getElementById('m-spp').value = s.nominalSpp || 100000;
+                    document.getElementById('m-status-spp').value = s.statusSpp || 'Lunas';
+                } else {
+                    document.getElementById('m-santri-title').textContent = 'Tambah Santri Baru';
+                    document.getElementById('m-id').value = '';
+                    document.getElementById('m-spp').value = 100000;
+                }
+                openDialog('modal-santri');
+            }
+
+            function submitSantriForm(e) {
+                e.preventDefault();
+                const id = document.getElementById('m-id').value.trim();
+                const nama = document.getElementById('m-nama').value.trim();
+                const wali = document.getElementById('m-wali').value.trim();
+                const program = document.getElementById('m-prog').value;
+                const hari = document.getElementById('m-hari').value;
+                const sesi = document.getElementById('m-sesi').value;
+                const posisi = document.getElementById('m-posisi').value.trim();
+                const nominalSpp = Math.max(0, parseInt(document.getElementById('m-spp').value, 10) || 0);
+                const statusSpp = document.getElementById('m-status-spp').value;
+
+                if (!nama || !wali || !posisi) {
+                    notify('Lengkapi nama santri, wali, dan posisi/materi.', 'warn');
+                    return;
+                }
+
+                if (id) {
+                    const idx = appState.db.santri.findIndex(x => x.id === id);
+                    if (idx !== -1) {
+                        appState.db.santri[idx] = {
+                            ...appState.db.santri[idx],
+                            nama, wali, program, hari, sesi, posisi, nominalSpp, statusSpp
+                        };
+                        notify(`Santri "${nama}" diperbarui.`);
+                    }
+                } else {
+                    appState.db.santri.unshift({
+                        id: 'km-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+                        nama, wali, program, hari, sesi, posisi, nominalSpp, statusSpp
+                    });
+                    notify(`Santri "${nama}" ditambahkan.`);
+                }
+
+                writeStorage();
+                closeDialog('modal-santri');
+                renderAll();
+            }
+
+            /* =================================================================
+               3. RENDER PROGRES & SETORAN CEPAT
+               ================================================================= */
+            function fillSetoranSelect(selectedId) {
+                const sel = document.getElementById('st-santri');
+                if (!sel) return;
+                if (appState.db.santri.length === 0) {
+                    sel.innerHTML = `<option value="">Belum ada santri</option>`;
+                    return;
+                }
+                sel.innerHTML = appState.db.santri.map(s =>
+                    `<option value="${esc(s.id)}">${esc(s.nama)} (${esc(s.program)})</option>`
+                ).join('');
+                if (selectedId && appState.db.santri.some(s => s.id === selectedId)) {
+                    sel.value = selectedId;
+                }
+                const cur = appState.db.santri.find(s => s.id === sel.value) || appState.db.santri[0];
+                if (cur) {
+                    document.getElementById('st-prog').value = cur.program;
+                    document.getElementById('st-posisi').value = cur.posisi;
+                }
+            }
+
+            function submitSetoranForm(e) {
+                e.preventDefault();
+                const sId = document.getElementById('st-santri').value;
+                const program = document.getElementById('st-prog').value;
+                const posisi = document.getElementById('st-posisi').value.trim();
+                const kualitas = document.getElementById('st-kualitas').value;
+                const catatan = document.getElementById('st-catatan').value.trim();
+
+                const idx = appState.db.santri.findIndex(s => s.id === sId);
+                if (idx === -1 || !posisi) {
+                    notify('Pilih santri dan isi halaman/surah/materi.', 'warn');
+                    return;
+                }
+
+                appState.db.santri[idx].program = program;
+                appState.db.santri[idx].posisi = posisi;
+
+                const dKey = appState.absDate || todayIso;
+                appState.db.setoran.unshift({
+                    id: 'st-' + Date.now(),
+                    santriId: appState.db.santri[idx].id,
+                    santriNama: appState.db.santri[idx].nama,
+                    program,
+                    posisi,
+                    kualitas,
+                    catatan: catatan || `Setoran ${program} (${posisi}) tercatat.`,
+                    tanggal: dKey
+                });
+
+                if (!appState.db.absensiByDate[dKey]) {
+                    appState.db.absensiByDate[dKey] = {};
+                }
+                appState.db.absensiByDate[dKey][sId] = 'Hadir';
+
+                document.getElementById('st-catatan').value = '';
+                writeStorage();
+                renderAll();
+                notify(`Setoran ${appState.db.santri[idx].nama} tersimpan.`);
+            }
+
+            function renderProgres() {
+                const grid = document.getElementById('progres-grid');
+                if (appState.db.santri.length === 0) {
+                    grid.innerHTML = `<div class="empty-box">Belum ada santri.</div>`;
+                } else {
+                    grid.innerHTML = appState.db.santri.map(s => {
+                        const pct = progPercent(s.program);
+                        return `
+                            <div class="card card-p" style="box-shadow:none;">
+                                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
+                                    <div style="min-width:0;">
+                                        <div style="font-weight:800;font-size:0.84rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(s.nama)}</div>
+                                        <div style="font-size:0.7rem;color:var(--text-muted);">${esc(s.hari)} • ${esc(s.sesi.split(' ')[0])}</div>
+                                    </div>
+                                    <span class="${progBadgeClass(s.program)}">${esc(s.program)}</span>
+                                </div>
+                                <div style="margin-top:8px;font-size:0.76rem;">
+                                    <span style="color:var(--text-muted);">Posisi:</span> <strong>${esc(s.posisi)}</strong>
+                                </div>
+                                <div style="margin-top:8px;display:flex;justify-content:space-between;font-size:0.68rem;font-weight:700;color:var(--text-muted);">
+                                    <span>Progres</span>
+                                    <span>${pct}%</span>
+                                </div>
+                                <div class="prog-track">
+                                    <div class="prog-fill" style="width:${pct}%;"></div>
+                                </div>
+                                <button type="button" data-pick-st="${esc(s.id)}" class="btn btn-xs btn-soft-emerald" style="margin-top:9px;width:100%;">
+                                    Isi Setoran Santri Ini
+                                </button>
+                            </div>
+                        `;
+                    }).join('');
+                }
+
+                const hist = document.getElementById('setoran-history');
+                document.getElementById('st-total-badge').textContent = `${appState.db.setoran.length} Catatan`;
+
+                if (appState.db.setoran.length === 0) {
+                    hist.innerHTML = `<div class="empty-box">Belum ada riwayat setoran.</div>`;
+                    return;
+                }
+
+                hist.innerHTML = appState.db.setoran.map(st => `
+                    <div style="padding:11px 16px;border-bottom:1px solid #f1f5f9;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+                        <div>
+                            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                                <strong style="font-size:0.84rem;">${esc(st.santriNama)}</strong>
+                                <span class="${progBadgeClass(st.program)}">${esc(st.program)}</span>
+                                <span style="font-size:0.78rem;font-weight:700;">${esc(st.posisi)}</span>
+                                <span class="badge b-lunas">${esc(st.kualitas)}</span>
+                            </div>
+                            <p style="margin:3px 0 0;font-size:0.76rem;color:var(--text-secondary);">${esc(st.catatan || '-')}</p>
+                        </div>
+                        <span style="font-size:0.72rem;color:var(--text-muted);font-weight:600;">${esc(st.tanggal)}</span>
+                    </div>
+                `).join('');
+            }
+
+            /* =================================================================
+               4. RENDER JADWAL & ABSENSI CEPAT (TAB HARI + SESI SORE / MALAM)
+               ================================================================= */
+            function renderAbsensi() {
+                const dateEl = document.getElementById('abs-date');
+                if (!dateEl.value) dateEl.value = appState.absDate;
+                const dKey = appState.absDate || todayIso;
+
+                document.getElementById('abs-date-caption').textContent = `Tanggal: ${formatIndoDate(dKey)} • Tab Hari: ${appState.absDay === 'ALL' ? 'Semua Hari' : appState.absDay}`;
+
+                document.querySelectorAll('#abs-day-tabs .day-tab').forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.day === appState.absDay);
+                });
+
+                const groupList = appState.db.santri.filter(s => appState.absDay === 'ALL' || s.hari === appState.absDay);
+                const recMap = appState.db.absensiByDate[dKey] || {};
+
+                const hCnt = groupList.filter(s => recMap[s.id] === 'Hadir').length;
+                const iCnt = groupList.filter(s => recMap[s.id] === 'Izin').length;
+                const aCnt = groupList.filter(s => recMap[s.id] === 'Alpa').length;
+
+                document.getElementById('abs-rekap-pills').innerHTML = `
+                    <span class="badge b-lunas">Hadir: ${hCnt}</span>
+                    <span class="badge b-tahsin">Izin: ${iCnt}</span>
+                    <span class="badge b-belum">Alpa: ${aCnt}</span>
+                    <span class="badge b-quran">Total Tampil: ${groupList.length}</span>
+                `;
+
+                const soreList = groupList.filter(s => String(s.sesi).includes('Sore'));
+                const malamList = groupList.filter(s => String(s.sesi).includes('Malam'));
+
+                document.getElementById('abs-cnt-sore').textContent = `${soreList.length} Santri`;
+                document.getElementById('abs-cnt-malam').textContent = `${malamList.length} Santri`;
+
+                const renderGroupRows = (items) => {
+                    if (items.length === 0) {
+                        return `<div class="empty-box">Tidak ada santri pada sesi dan tab hari ini.</div>`;
+                    }
+                    return items.map(s => {
+                        const st = recMap[s.id] || '';
+                        const cls = (val, activeCls) => st === val ? `abs-btn ${activeCls}` : 'abs-btn';
+                        return `
+                            <div class="abs-item">
+                                <div style="min-width:0;">
+                                    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                                        <strong style="font-size:0.84rem;">${esc(s.nama)}</strong>
+                                        <span class="${progBadgeClass(s.program)}">${esc(s.program)}</span>
+                                    </div>
+                                    <div style="font-size:0.72rem;color:var(--text-muted);margin-top:2px;">${esc(s.hari)} • ${esc(s.posisi)}</div>
+                                </div>
+                                <div class="abs-btns">
+                                    <button type="button" data-att-s="${esc(s.id)}" data-att-v="Hadir" class="${cls('Hadir', 'on-hadir')}">Hadir</button>
+                                    <button type="button" data-att-s="${esc(s.id)}" data-att-v="Izin" class="${cls('Izin', 'on-izin')}">Izin</button>
+                                    <button type="button" data-att-s="${esc(s.id)}" data-att-v="Alpa" class="${cls('Alpa', 'on-alpa')}">Alpa</button>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                };
+
+                document.getElementById('abs-list-sore').innerHTML = renderGroupRows(soreList);
+                document.getElementById('abs-list-malam').innerHTML = renderGroupRows(malamList);
+            }
+
+            /* =================================================================
+               5. RENDER PEMBAYARAN SPP / INFAQ
+               ================================================================= */
+            function renderSpp() {
+                let sumLunas = 0;
+                let nLunas = 0;
+                let nBelum = 0;
+
+                appState.db.santri.forEach(s => {
+                    if (s.statusSpp === 'Lunas') {
+                        sumLunas += Number(s.nominalSpp) || 0;
+                        nLunas++;
+                    } else {
+                        nBelum++;
+                    }
+                });
+
+                document.getElementById('spp-summary-pills').innerHTML = `
+                    <span class="badge b-lunas">Lunas: ${nLunas}</span>
+                    <span class="badge b-belum">Belum: ${nBelum}</span>
+                    <span class="badge b-tahsin">Masuk: ${rupiah(sumLunas)}</span>
+                `;
+
+                const tbody = document.getElementById('spp-tbody');
+                if (appState.db.santri.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="5" class="empty-box">Belum ada data santri.</td></tr>`;
+                    return;
+                }
+
+                tbody.innerHTML = appState.db.santri.map(s => {
+                    const isLunas = s.statusSpp === 'Lunas';
+                    return `
+                        <tr>
+                            <td>
+                                <strong>${esc(s.nama)}</strong>
+                                <div style="font-size:0.72rem;color:var(--text-muted);">Wali: ${esc(s.wali)}</div>
+                            </td>
+                            <td>
+                                <span class="${progBadgeClass(s.program)}">${esc(s.program)}</span>
+                                <span style="font-size:0.74rem;color:var(--text-muted);margin-left:5px;">${esc(s.hari)}</span>
+                            </td>
+                            <td style="font-weight:700;">${rupiah(s.nominalSpp)}</td>
+                            <td><span class="${isLunas ? 'badge b-lunas' : 'badge b-belum'}">${esc(s.statusSpp)}</span></td>
+                            <td style="text-align:right;">
+                                <button type="button" data-spp-id="${esc(s.id)}" class="btn btn-xs ${isLunas ? 'btn-outline' : 'btn-emerald'}">
+                                    ${isLunas ? 'Set Belum' : 'Tandai Lunas'}
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+
+            /* =================================================================
+               6. RENDER RAPORT BULANAN (4 ASPEK, HADIR, WALI, WA & CETAK)
+               ================================================================= */
+            function defaultNote(s) {
+                const p = String(s.program || '');
+                if (p.startsWith('Tahsin')) {
+                    return `Alhamdulillah, ${s.nama} menunjukkan kemajuan pada materi ${s.posisi}. Teruskan latihan makhraj & tajwid secara konsisten.`;
+                }
+                if (p === "Al-Qur'an") {
+                    return `MasyaAllah, bacaan Al-Qur'an ${s.nama} pada ${s.posisi} semakin tartil. Jaga terus penerapan tajwid dan muraja'ah.`;
+                }
+                return `Alhamdulillah, ${s.nama} aktif mengikuti ${s.program} (${s.posisi}). Mohon pendampingan ayah/bunda menyimak di rumah.`;
+            }
+
+            function fillRaportSelect(preferredId) {
+                const sel = document.getElementById('rp-santri');
+                if (!sel) return;
+                if (appState.db.santri.length === 0) {
+                    sel.innerHTML = `<option value="">Belum ada santri</option>`;
+                    return;
+                }
+                const prev = preferredId || sel.value;
+                sel.innerHTML = appState.db.santri.map(s =>
+                    `<option value="${esc(s.id)}">${esc(s.nama)} — ${esc(s.program)} (${esc(s.hari)})</option>`
+                ).join('');
+                if (prev && appState.db.santri.some(s => s.id === prev)) {
+                    sel.value = prev;
+                }
+            }
+
+            function countMonthAttendance(santriId, bulanLabel) {
+                const months = {
+                    'Januari': '01', 'Februari': '02', 'Maret': '03', 'April': '04',
+                    'Mei': '05', 'Juni': '06', 'Juli': '07', 'Agustus': '08',
+                    'September': '09', 'Oktober': '10', 'November': '11', 'Desember': '12'
+                };
+                const [bln, thn] = String(bulanLabel || '').split(' ');
+                const mm = months[bln];
+                let hadir = 0, izin = 0, alpa = 0;
+                if (mm && thn) {
+                    Object.keys(appState.db.absensiByDate).forEach(dk => {
+                        if (dk.startsWith(`${thn}-${mm}-`)) {
+                            const st = appState.db.absensiByDate[dk][santriId];
+                            if (st === 'Hadir') hadir++;
+                            else if (st === 'Izin') izin++;
+                            else if (st === 'Alpa') alpa++;
+                        }
+                    });
+                }
+                return { hadir, izin, alpa };
+            }
+
+            function syncRaport() {
+                fillRaportSelect();
+                const sId = document.getElementById('rp-santri').value;
+                const bulan = document.getElementById('rp-bulan').value;
+                const santri = appState.db.santri.find(x => x.id === sId) || appState.db.santri[0];
+                if (!santri) return;
+
+                const key = `${santri.id}__${bulan}`;
+                const att = countMonthAttendance(santri.id, bulan);
+                const baseHadir = att.hadir > 0 ? att.hadir : (santri.hari === 'Senin - Sabtu' ? 20 : 10);
+
+                const rec = appState.db.raportMap[key] || {
+                    makhraj: 'A (Sangat Baik)',
+                    tajwid: 'A (Sangat Baik)',
+                    adab: 'A (Sangat Baik)',
+                    target: 'B (Sesuai Target)',
+                    hadir: baseHadir,
+                    izin: att.izin,
+                    alpa: att.alpa,
+                    wali: santri.wali || 'Wali Santri',
+                    catatan: defaultNote(santri)
+                };
+
+                document.getElementById('rp-makhraj').value = rec.makhraj;
+                document.getElementById('rp-tajwid').value = rec.tajwid;
+                document.getElementById('rp-adab').value = rec.adab;
+                document.getElementById('rp-target').value = rec.target;
+                document.getElementById('rp-hadir').value = rec.hadir;
+                document.getElementById('rp-izin').value = rec.izin;
+                document.getElementById('rp-alpa').value = rec.alpa;
+                document.getElementById('rp-wali-input').value = rec.wali || santri.wali || '';
+                document.getElementById('rp-catatan').value = rec.catatan;
+
+                renderRaportSheet(santri, bulan, rec);
+            }
+
+            function collectRaport() {
+                const sId = document.getElementById('rp-santri').value;
+                const bulan = document.getElementById('rp-bulan').value;
+                const santri = appState.db.santri.find(x => x.id === sId) || appState.db.santri[0];
+                if (!santri) return;
+
+                const rec = {
+                    makhraj: document.getElementById('rp-makhraj').value,
+                    tajwid: document.getElementById('rp-tajwid').value,
+                    adab: document.getElementById('rp-adab').value,
+                    target: document.getElementById('rp-target').value,
+                    hadir: Math.max(0, parseInt(document.getElementById('rp-hadir').value, 10) || 0),
+                    izin: Math.max(0, parseInt(document.getElementById('rp-izin').value, 10) || 0),
+                    alpa: Math.max(0, parseInt(document.getElementById('rp-alpa').value, 10) || 0),
+                    wali: document.getElementById('rp-wali-input').value.trim() || santri.wali || 'Wali Santri',
+                    catatan: document.getElementById('rp-catatan').value.trim()
+                };
+
+                appState.db.raportMap[`${santri.id}__${bulan}`] = rec;
+                writeStorage();
+                renderRaportSheet(santri, bulan, rec);
+            }
+
+            function renderRaportSheet(santri, bulan, rec) {
+                document.getElementById('out-bulan').textContent = bulan;
+                document.getElementById('out-nama').textContent = santri.nama;
+                document.getElementById('out-wali').textContent = rec.wali || santri.wali || '-';
+                document.getElementById('out-prog').textContent = santri.program;
+                document.getElementById('out-jadwal').textContent = `${santri.hari} • ${santri.sesi}`;
+                document.getElementById('out-posisi').textContent = santri.posisi;
+
+                const h = Number(rec.hadir) || 0;
+                const i = Number(rec.izin) || 0;
+                const a = Number(rec.alpa) || 0;
+                const tot = h + i + a;
+                const pct = tot > 0 ? Math.round((h / tot) * 100) : 100;
+
+                document.getElementById('out-h').textContent = String(h);
+                document.getElementById('out-i').textContent = String(i);
+                document.getElementById('out-a').textContent = String(a);
+                document.getElementById('out-tot-pertemuan').textContent = `${tot} Hari`;
+                document.getElementById('out-att-pct').textContent = `${pct}% Hadir`;
+
+                const rows = [
+                    { no: 1, name: 'Kelancaran & Makhraj', grade: rec.makhraj },
+                    { no: 2, name: 'Penerapan Ilmu Tajwid', grade: rec.tajwid },
+                    { no: 3, name: 'Adab & Kedisiplinan', grade: rec.adab },
+                    { no: 4, name: 'Capaian Target Bulanan', grade: rec.target }
+                ];
+
+                document.getElementById('out-aspek-tbody').innerHTML = rows.map(r => `
+                    <tr>
+                        <td>${r.no}</td>
+                        <td><strong>${esc(r.name)}</strong></td>
+                        <td><span class="badge b-lunas">${esc(r.grade)}</span></td>
+                    </tr>
+                `).join('');
+
+                const noteText = rec.catatan || defaultNote(santri);
+                document.getElementById('out-catatan').textContent = `"${noteText}"`;
+                document.getElementById('out-ttd-wali').textContent = `( ${rec.wali || santri.wali || 'Wali Santri'} )`;
+                document.getElementById('out-ttd-bulan').textContent = `Periode ${bulan}`;
+            }
+
+            function buildWaSummary() {
+                const sId = document.getElementById('rp-santri').value;
+                const bulan = document.getElementById('rp-bulan').value;
+                const santri = appState.db.santri.find(x => x.id === sId) || appState.db.santri[0];
+                if (!santri) return '';
+
+                const rec = appState.db.raportMap[`${santri.id}__${bulan}`] || {
+                    makhraj: document.getElementById('rp-makhraj').value,
+                    tajwid: document.getElementById('rp-tajwid').value,
+                    adab: document.getElementById('rp-adab').value,
+                    target: document.getElementById('rp-target').value,
+                    hadir: parseInt(document.getElementById('rp-hadir').value, 10) || 0,
+                    izin: parseInt(document.getElementById('rp-izin').value, 10) || 0,
+                    alpa: parseInt(document.getElementById('rp-alpa').value, 10) || 0,
+                    wali: document.getElementById('rp-wali-input').value.trim() || santri.wali || 'Wali Santri',
+                    catatan: document.getElementById('rp-catatan').value.trim() || defaultNote(santri)
+                };
+
+                return [
+                    "*Assalamu'alaikum Warahmatullahi Wabarakatuh*",
+                    '*RAPORT BULANAN — BIMBEL KAWAN MENGAJI*',
+                    `Periode: *${bulan}*`,
+                    '',
+                    `Santri: *${santri.nama}*`,
+                    `Wali: *${rec.wali}*`,
+                    `Program: *${santri.program}* (${santri.hari})`,
+                    `Posisi Terakhir: *${santri.posisi}*`,
+                    '',
+                    `Kehadiran: Hadir *${rec.hadir}* | Izin *${rec.izin}* | Alpa *${rec.alpa}*`,
+                    `1. Kelancaran & Makhraj: *${rec.makhraj}*`,
+                    `2. Penerapan Ilmu Tajwid: *${rec.tajwid}*`,
+                    `3. Adab & Kedisiplinan: *${rec.adab}*`,
+                    `4. Capaian Target Bulanan: *${rec.target}*`,
+                    '',
+                    'Catatan Pembimbing:',
+                    `"${rec.catatan}"`,
+                    '',
+                    'Jazakumullahu Khairan,',
+                    '*Bimbel Kawan Mengaji*'
+                ].join('\n');
+            }
+
+            function copyTextSafe(text) {
+                if (!text) return;
+                if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                    navigator.clipboard.writeText(text).then(() => {
+                        notify('Ringkasan WhatsApp disalin.');
+                    }).catch(() => execCommandCopy(text));
+                } else {
+                    execCommandCopy(text);
+                }
+            }
+
+            function execCommandCopy(text) {
+                try {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    ta.setAttribute('readonly', '');
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                    notify('Ringkasan WhatsApp disalin.');
+                } catch (err) {
+                    notify('Gagal menyalin otomatis.', 'warn');
+                }
+            }
+
+            /* =================================================================
+               RENDER GABUNGAN & EVENT LISTENERS
+               ================================================================= */
+            function renderAll() {
+                renderDashboard();
+                renderSantri();
+                fillSetoranSelect();
+                renderProgres();
+                renderAbsensi();
+                renderSpp();
+                syncRaport();
+            }
+
+            function bindEvents() {
+                // Navigasi tab
+                document.getElementById('main-tabs').addEventListener('click', (e) => {
+                    const btn = e.target.closest('.tab-btn');
+                    if (btn && btn.dataset.tab) switchTab(btn.dataset.tab);
+                });
+
+                // Header shortcuts
+                document.getElementById('btn-hdr-santri').addEventListener('click', () => openSantriEditor(null));
+                document.getElementById('btn-santri-add-tab').addEventListener('click', () => openSantriEditor(null));
+                document.getElementById('btn-hdr-setoran').addEventListener('click', () => {
+                    switchTab('progres');
+                    fillSetoranSelect();
+                    document.getElementById('st-posisi').focus();
+                });
+                document.getElementById('btn-dash-all-setoran').addEventListener('click', () => switchTab('progres'));
+
+                document.getElementById('btn-hdr-reset').addEventListener('click', () => {
+                    confirmAction(
+                        'Pulihkan Data Contoh?',
+                        'Seluruh data pada aplikasi akan dikembalikan ke data contoh awal Bimbel Kawan Mengaji.',
+                        () => {
+                            appState.db = buildSampleData(todayIso);
+                            appState.absDate = todayIso;
+                            appState.absDay = 'ALL';
+                            document.getElementById('abs-date').value = todayIso;
+                            writeStorage();
+                            renderAll();
+                            notify('Data contoh berhasil dipulihkan.');
+                        }
+                    );
+                });
+
+                // Dashboard filter
+                document.getElementById('dash-hari').addEventListener('change', renderDashboard);
+                document.getElementById('dash-sesi').addEventListener('change', renderDashboard);
+
+                // Santri filter & form
+                ['f-santri-q', 'f-santri-prog', 'f-santri-hari', 'f-santri-sesi'].forEach(id => {
+                    const el = document.getElementById(id);
+                    el.addEventListener('input', renderSantri);
+                    el.addEventListener('change', renderSantri);
+                });
+                document.getElementById('form-santri').addEventListener('submit', submitSantriForm);
+
+                // Setoran cepat
+                document.getElementById('form-setoran').addEventListener('submit', submitSetoranForm);
+                document.getElementById('st-santri').addEventListener('change', (e) => {
+                    const found = appState.db.santri.find(s => s.id === e.target.value);
+                    if (found) {
+                        document.getElementById('st-prog').value = found.program;
+                        document.getElementById('st-posisi').value = found.posisi;
+                    }
+                });
+
+                // Absensi tab hari & tanggal
+                document.getElementById('abs-day-tabs').addEventListener('click', (e) => {
+                    const btn = e.target.closest('.day-tab');
+                    if (btn && btn.dataset.day) {
+                        appState.absDay = btn.dataset.day;
+                        renderAbsensi();
+                    }
+                });
+                document.getElementById('abs-date').addEventListener('change', (e) => {
+                    appState.absDate = e.target.value || todayIso;
+                    renderAbsensi();
+                });
+
+                // Raport controls
+                document.getElementById('rp-santri').addEventListener('change', syncRaport);
+                document.getElementById('rp-bulan').addEventListener('change', syncRaport);
+                document.querySelectorAll('.rp-field').forEach(el => {
+                    el.addEventListener('input', collectRaport);
+                    el.addEventListener('change', collectRaport);
+                });
+                document.getElementById('btn-copy-wa').addEventListener('click', () => {
+                    collectRaport();
+                    copyTextSafe(buildWaSummary());
+                });
+                document.getElementById('btn-print-pdf').addEventListener('click', () => {
+                    collectRaport();
+                    window.print();
+                });
+
+                // Konfirmasi & tutup dialog
+                document.getElementById('btn-c-ok').addEventListener('click', () => {
+                    const fn = onConfirmAction;
+                    onConfirmAction = null;
+                    closeDialog('modal-confirm');
+                    if (fn) fn();
+                });
+
+                document.querySelectorAll('[data-close]').forEach(btn => {
+                    btn.addEventListener('click', () => closeDialog(btn.dataset.close));
+                });
+
+                document.querySelectorAll('.modal-bg').forEach(bg => {
+                    bg.addEventListener('click', (e) => {
+                        if (e.target === bg) closeDialog(bg.id);
+                    });
+                });
+
+                // Event delegation aksi dinamis
+                document.addEventListener('click', (e) => {
+                    const sBtn = e.target.closest('[data-s-act]');
+                    if (sBtn) {
+                        const id = sBtn.dataset.id;
+                        const act = sBtn.dataset.sAct;
+                        const s = appState.db.santri.find(x => x.id === id);
+                        if (!s) return;
+
+                        if (act === 'edit') {
+                            openSantriEditor(id);
+                        } else if (act === 'setor') {
+                            switchTab('progres');
+                            fillSetoranSelect(id);
+                            document.getElementById('st-posisi').focus();
+                        } else if (act === 'raport') {
+                            switchTab('raport');
+                            fillRaportSelect(id);
+                            syncRaport();
+                        } else if (act === 'del') {
+                            confirmAction(
+                                'Hapus Santri?',
+                                `Hapus data "${s.nama}" dari daftar santri?`,
+                                () => {
+                                    appState.db.santri = appState.db.santri.filter(x => x.id !== id);
+                                    writeStorage();
+                                    renderAll();
+                                    notify(`Santri "${s.nama}" dihapus.`);
+                                }
+                            );
+                        }
+                        return;
+                    }
+
+                    const pickSt = e.target.closest('[data-pick-st]');
+                    if (pickSt) {
+                        fillSetoranSelect(pickSt.dataset.pickSt);
+                        document.getElementById('st-posisi').focus();
+                        notify('Santri dipilih untuk setoran.');
+                        return;
+                    }
+
+                    const attBtn = e.target.closest('[data-att-s]');
+                    if (attBtn) {
+                        const sId = attBtn.dataset.attS;
+                        const val = attBtn.dataset.attV;
+                        const dKey = appState.absDate || todayIso;
+                        if (!appState.db.absensiByDate[dKey]) {
+                            appState.db.absensiByDate[dKey] = {};
+                        }
+                        appState.db.absensiByDate[dKey][sId] = val;
+                        writeStorage();
+                        renderAbsensi();
+                        renderDashboard();
+                        const s = appState.db.santri.find(x => x.id === sId);
+                        notify(`${s ? s.nama : 'Santri'}: ${val}`);
+                        return;
+                    }
+
+                    const sppBtn = e.target.closest('[data-spp-id]');
+                    if (sppBtn) {
+                        const sId = sppBtn.dataset.sppId;
+                        const idx = appState.db.santri.findIndex(x => x.id === sId);
+                        if (idx !== -1) {
+                            appState.db.santri[idx].statusSpp = appState.db.santri[idx].statusSpp === 'Lunas' ? 'Belum' : 'Lunas';
+                            writeStorage();
+                            renderSpp();
+                            renderSantri();
+                            renderDashboard();
+                            notify(`SPP ${appState.db.santri[idx].nama}: ${appState.db.santri[idx].statusSpp}`);
+                        }
+                        return;
+                    }
+
+                    const tplBtn = e.target.closest('.rp-tpl');
+                    if (tplBtn) {
+                        const sId = document.getElementById('rp-santri').value;
+                        const s = appState.db.santri.find(x => x.id === sId) || appState.db.santri[0];
+                        if (!s) return;
+                        const kind = tplBtn.dataset.tpl;
+                        let text = defaultNote(s);
+                        if (kind === 'mumtaz') {
+                            text = `MasyaAllah, ${s.nama} berkembang sangat baik (Mumtaz) pada ${s.posisi}. Bacaan lancar dan adab mengaji terjaga.`;
+                        } else if (kind === 'tahsin') {
+                            text = `Alhamdulillah, ketepatan makhraj dan tajwid ${s.nama} pada ${s.posisi} meningkat. Perbanyak latihan talaqqi rutin.`;
+                        } else if (kind === 'murajaah') {
+                            text = `Ananda ${s.nama} berproses baik pada ${s.program} (${s.posisi}). Mohon muraja'ah rutin setiap hari di rumah.`;
+                        }
+                        document.getElementById('rp-catatan').value = text;
+                        collectRaport();
+                        notify('Catatan cepat diterapkan.');
+                    }
+                });
+            }
+
+            /* =================================================================
+               INISIALISASI APLIKASI
+               ================================================================= */
+            document.addEventListener('DOMContentLoaded', () => {
+                document.getElementById('hdr-date').textContent = formatIndoDate(todayIso);
+                document.getElementById('abs-date').value = todayIso;
+                appState.db = readStorage();
+                writeStorage();
+                bindEvents();
+                renderAll();
+            });
+        })();
+    </script>
+</body>
+</html>
